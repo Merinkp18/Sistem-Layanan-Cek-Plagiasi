@@ -17,7 +17,7 @@ class RedirectAuthenticatedActor
     {
         $this->rememberedActorSession->restore($request);
 
-        if ($request->session()->has('actor_role') && $request->session()->has('actor_id')) {
+        if ($this->rememberedActorSession->isAuthenticated($request)) {
             return redirect()->route('dashboard');
         }
 

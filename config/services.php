@@ -35,4 +35,31 @@ return [
         ],
     ],
 
+    'siakad' => [
+        'base_url' => env('PORTAL_BASE_URL'),
+        'timeout' => (int) env('PORTAL_TIMEOUT', 30),
+        'profile_fields' => [
+            'name' => env('PORTAL_PROFILE_NAME_FIELD'),
+            'identity' => env('PORTAL_PROFILE_IDENTITY_FIELD'),
+            'department' => env('PORTAL_PROFILE_DEPARTMENT_FIELD'),
+            'role' => env('PORTAL_PROFILE_ROLE_FIELD'),
+        ],
+        'profile_roles' => [
+            'mahasiswa' => env('PORTAL_PROFILE_STUDENT_VALUE'),
+            'dosen' => env('PORTAL_PROFILE_LECTURER_VALUE'),
+        ],
+        'profile_role_markers' => [
+            'mahasiswa' => env('PORTAL_PROFILE_STUDENT_MARKER_FIELD'),
+            'dosen' => env('PORTAL_PROFILE_LECTURER_MARKER_FIELD'),
+        ],
+    ],
+
+    'applicant_profile' => [
+        'social_accounts' => [
+            'instagram_library' => env('PROFILE_INSTAGRAM_LIBRARY_URL', 'https://www.instagram.com/perpustakaansyekhnurjaticirebon/'),
+            'instagram_cinta_pustaka' => env('PROFILE_INSTAGRAM_CINTA_PUSTAKA_URL', 'https://www.instagram.com/cintapustaka.snj_/'),
+            'tiktok_cinta_pustaka' => env('PROFILE_TIKTOK_CINTA_PUSTAKA_URL', 'https://www.tiktok.com/@cintapustaka.snj_'),
+        ],
+    ],
+
 ];
