@@ -3159,6 +3159,18 @@ body {
         left: 12px;
     }
 
+    .applicant-notification-dropdown {
+        position: fixed;
+        top: 86px;
+        right: 12px;
+        width: min(360px, calc(100vw - 24px));
+        max-height: calc(100dvh - 100px);
+    }
+
+    .applicant-notification-list {
+        max-height: calc(100dvh - 180px);
+    }
+
     .admin-content {
         padding-top: 54px;
     }
@@ -3178,6 +3190,11 @@ body {
     .dashboard-layout .dashboard-header {
         right: 9px;
         left: 9px;
+    }
+
+    .applicant-notification-dropdown {
+        right: 9px;
+        width: calc(100vw - 18px);
     }
 }
 

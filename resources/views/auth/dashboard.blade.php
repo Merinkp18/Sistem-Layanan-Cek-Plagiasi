@@ -112,9 +112,7 @@
                                 </small>
                             @else
                                 <button class="submit-button dashboard-action" type="button" data-dashboard-modal-open>
-                                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m2 9 16-7-6.5 16-2.8-6.3L2 9Z" fill="currentColor"/><path d="m8.7 11.7 4.1-4.1" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
                                     Pengajuan Sekarang
-                                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </button>
                                 <small>Pengajuan baru dapat dilakukan setelah hasil pengecekan sebelumnya tersedia.</small>
                             @endif
