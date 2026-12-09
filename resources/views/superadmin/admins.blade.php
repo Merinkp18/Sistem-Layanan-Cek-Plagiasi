@@ -122,11 +122,7 @@
                                     <td>
                                         <div class="superadmin-admin-actions">
                                             <a class="admin-user-approve" href="#edit-admin-{{ $admin->id_admin }}">Edit</a>
-                                            <form method="POST" action="{{ route('superadmin.admins.password-reset', $admin->id_admin) }}" onsubmit="return confirm('Kirim tautan reset password ke email akun Admin ini?')">
-                                                @csrf
-                                                <input type="hidden" name="version" value="{{ $admin->version }}">
-                                                <button class="admin-user-reset" type="submit" @disabled(! $admin->email)>Reset password</button>
-                                            </form>
+                                            <a class="admin-user-reset" href="#reset-admin-{{ $admin->id_admin }}">Reset password</a>
                                             <form method="POST" action="{{ route('superadmin.admins.status', $admin->id_admin) }}" onsubmit="return confirm('Yakin mengubah status akun Admin ini?')">
                                                 @csrf
                                                 @method('PATCH')
@@ -177,6 +173,44 @@
                         <button class="admin-user-approve" type="submit">Simpan Perubahan</button>
                     </footer>
                 </form>
+            </section>
+        </div>
+
+        <div class="admin-user-approval-modal superadmin-admin-modal" id="reset-admin-{{ $admin->id_admin }}" role="dialog" aria-modal="true" aria-labelledby="reset-admin-title-{{ $admin->id_admin }}" tabindex="-1">
+            <section class="admin-user-approval-panel">
+                <header>
+                    <span class="admin-user-modal-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10m-11 0h13v11h-13V10Zm6.5 4v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <div><h2 id="reset-admin-title-{{ $admin->id_admin }}">Reset password Admin</h2><p>Atur password baru untuk {{ $admin->nama }} ({{ $admin->username }}).</p></div>
+                    <a class="admin-user-modal-close" href="#admin-list-title" aria-label="Tutup dialog">&times;</a>
+                </header>
+                <form method="POST" action="{{ route('superadmin.admins.password.update', $admin->id_admin) }}" class="superadmin-admin-edit-form">
+                    @csrf
+                    <input type="hidden" name="target_admin_id" value="{{ $admin->id_admin }}">
+                    <input type="hidden" name="version" value="{{ $admin->version }}">
+                    <label>
+                        <span>Password baru</span>
+                        <input name="password" type="password" minlength="12" autocomplete="new-password" required>
+                        <small>Minimal 12 karakter.</small>
+                    </label>
+                    <label>
+                        <span>Konfirmasi password</span>
+                        <input name="password_confirmation" type="password" minlength="12" autocomplete="new-password" required>
+                    </label>
+                    <footer>
+                        <a class="admin-user-cancel" href="#admin-list-title">Batal</a>
+                        <button class="admin-user-approve" type="submit">Simpan Password Baru</button>
+                    </footer>
+                </form>
+                @if ($admin->email)
+                    <form method="POST" action="{{ route('superadmin.admins.password-reset', $admin->id_admin) }}" class="superadmin-admin-edit-form superadmin-admin-email-reset" onsubmit="return confirm('Kirim tautan reset password ke email akun Admin ini?')">
+                        @csrf
+                        <input type="hidden" name="version" value="{{ $admin->version }}">
+                        <p>Atau kirim tautan reset ke <strong>{{ $admin->email }}</strong>.</p>
+                        <footer><button class="admin-user-reset" type="submit">Kirim tautan lewat email</button></footer>
+                    </form>
+                @else
+                    <p class="superadmin-admin-email-reset-note">Email belum diatur. Reset password dapat dilakukan langsung di atas.</p>
+                @endif
             </section>
         </div>
     @endforeach

@@ -601,6 +601,14 @@ class PortalLoginTest extends TestCase
             'actor_role' => 'staff',
             'actor_id' => $staffId,
             'actor_name' => 'Pegawai Contoh',
+        ])->get(route('applicant-profile.complete'))
+            ->assertOk()
+            ->assertSee('<label for="actor_identity">NIP</label>', false);
+
+        $this->withSession([
+            'actor_role' => 'staff',
+            'actor_id' => $staffId,
+            'actor_name' => 'Pegawai Contoh',
         ])->post(route('applicant-profile.complete.store'), [
             'email' => 'pegawai.profil@example.test',
             'no_hp' => '081234567890',
@@ -705,6 +713,7 @@ class PortalLoginTest extends TestCase
             ->get(route('applicant-profile.complete'))
             ->assertOk()
             ->assertSee('Lengkapi Profil')
+            ->assertSee('<label for="actor_identity">NIM</label>', false)
             ->assertSee('perpustakaansyekhnurjaticirebon', false)
             ->assertSee('cintapustaka.snj_', false);
     }

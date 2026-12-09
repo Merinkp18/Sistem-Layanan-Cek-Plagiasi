@@ -52,7 +52,7 @@
                             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M5 19c.4-3.1 2.8-5 7-5s6.6 1.9 7 5H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
                             Username
                         </label>
-                        <input id="identifier" name="identifier" type="text" value="{{ old('identifier') }}" placeholder="Masukkan NIM atau NIM" autocomplete="username" required autofocus>
+                        <input id="identifier" name="identifier" type="text" value="{{ old('identifier') }}" placeholder="Masukkan NIM atau NIP" autocomplete="username" required autofocus>
                         @error('identifier') <span class="field-error">{{ $message }}</span> @enderror
                     </div>
 

@@ -53,7 +53,7 @@
                         @endif
                     </div>
                     <div class="profile-field">
-                        <label for="actor_identity">{{ $actorRole === 'dosen' ? 'NIP' : 'NIM / NIP' }}</label>
+                        <label for="actor_identity">{{ $actorRole === 'mahasiswa' ? 'NIM' : 'NIP' }}</label>
                         <input id="actor_identity" type="text" value="{{ $actorIdentity }}" readonly>
                     </div>
                     <div class="profile-field">

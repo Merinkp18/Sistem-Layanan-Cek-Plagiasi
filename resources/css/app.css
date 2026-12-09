@@ -924,6 +924,11 @@ body {
 .superadmin-admin-actions button:disabled { border-color: #dce5ed; background: #eef1f4; color: #8493a1; cursor: not-allowed; }
 .superadmin-admin-modal .admin-user-approval-panel { width: min(500px, 100%); }
 .superadmin-admin-edit-form { display: grid; gap: 11px; padding: 14px 18px; }
+.superadmin-admin-edit-form label > small, .superadmin-admin-email-reset-note { color: #8291a0; font-size: 10px; }
+.superadmin-admin-email-reset { gap: 8px; border-top: 1px solid #edf0f3; }
+.superadmin-admin-email-reset p { margin: 0; color: #718397; font-size: 10.5px; }
+.superadmin-admin-email-reset p strong { color: #45627e; }
+.superadmin-admin-email-reset-note { margin: 0; padding: 0 18px 15px; }
 .superadmin-admin-edit-form footer { display: flex; justify-content: flex-end; gap: 8px; padding-top: 5px; }
 .superadmin-admin-edit-form footer button { min-height: 30px; padding: 0 12px; }
 .superadmin-admins-page > .admin-page-heading h1 { font-size: 24px; }

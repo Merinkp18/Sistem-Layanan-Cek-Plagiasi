@@ -178,6 +178,43 @@ class SuperadminAdminManagementTest extends TestCase
         $this->assertDatabaseMissing('admin_password_reset_tokens', ['email' => 'admin.reset@example.test']);
     }
 
+    public function test_superadmin_can_reset_admin_password_directly_without_an_email_address(): void
+    {
+        $superadminId = $this->createAccount('Superadmin', 'root', 'superadmin');
+        $adminId = $this->createAccount('Admin Tanpa Email', 'admin-no-email', 'admin');
+        $this->asSuperadmin($superadminId);
+
+        $admin = DB::table('admin')->where('id_admin', $adminId)->first();
+        $this->get(route('superadmin.admins.index'))
+            ->assertOk()
+            ->assertSee('href="#reset-admin-'.$adminId.'"', false)
+            ->assertSee('action="'.route('superadmin.admins.password.update', $adminId).'"', false)
+            ->assertSee('Reset password dapat dilakukan langsung di atas.');
+
+        $this->post(route('superadmin.admins.password.update', $adminId), [
+            'target_admin_id' => $adminId,
+            'version' => app(AdminAccountVersion::class)->for($admin),
+            'password' => 'direct-reset-admin-password',
+            'password_confirmation' => 'direct-reset-admin-password',
+        ])->assertRedirect(route('superadmin.admins.index'))
+            ->assertSessionHas('status', 'Password Admin berhasil diatur ulang.');
+
+        $updated = DB::table('admin')->where('id_admin', $adminId)->first();
+        $this->assertTrue(Hash::check('direct-reset-admin-password', $updated->password));
+        $this->assertFalse(Hash::check('existing-password', $updated->password));
+        $this->assertAudit('superadmin.admin.password_reset', $superadminId, $adminId);
+
+        $metadata = json_decode(
+            DB::table('admin_activity_logs')->where('action', 'superadmin.admin.password_reset')->value('metadata'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR
+        );
+        $this->assertSame('superadmin_direct', $metadata['method']);
+        $this->assertArrayNotHasKey('password', $metadata);
+        $this->assertStringNotContainsString('direct-reset-admin-password', json_encode($metadata));
+    }
+
     public function test_admin_roles_cannot_access_superadmin_management_and_superadmins_cannot_access_operations(): void
     {
         $superadminId = $this->createAccount('Superadmin', 'root', 'superadmin');

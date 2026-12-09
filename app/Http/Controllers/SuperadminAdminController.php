@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 use Illuminate\View\View;
 use Throwable;
 
@@ -294,6 +295,55 @@ class SuperadminAdminController extends Controller
         }
 
         return back()->with('error', 'Tautan reset password tidak dapat dibuat. Pastikan akun Admin memiliki email yang valid.');
+    }
+
+    public function resetPasswordDirectly(
+        Request $request,
+        int $admin,
+        AdminAccountVersion $versions,
+        AdminActivityLogger $activity
+    ): RedirectResponse|\Illuminate\Http\Response {
+        $validated = $request->validate([
+            'password' => ['required', 'confirmed', PasswordRule::min(12)],
+            'version' => ['required', 'string', 'size:64'],
+            'target_admin_id' => ['required', 'integer', Rule::in([$admin])],
+        ], [
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        try {
+            DB::transaction(function () use ($admin, $validated, $request, $versions, $activity): void {
+                $record = DB::table('admin')
+                    ->where('id_admin', $admin)
+                    ->where('role', 'admin')
+                    ->lockForUpdate()
+                    ->first();
+
+                abort_if($record === null, 404);
+                $this->assertCurrentVersion($record, $validated['version'], $versions);
+
+                $updated = DB::table('admin')
+                    ->where('id_admin', $admin)
+                    ->where('role', 'admin')
+                    ->update([
+                        'password' => Hash::make($validated['password']),
+                        'updated_at' => now(),
+                    ]);
+
+                if ($updated !== 1) {
+                    throw new AdminAccountConflictException();
+                }
+
+                $activity->logSuperadmin($request, 'superadmin.admin.password_reset', $admin, [
+                    'method' => 'superadmin_direct',
+                ]);
+            });
+        } catch (AdminAccountConflictException) {
+            return $this->conflictResponse();
+        }
+
+        return redirect()->route('superadmin.admins.index')
+            ->with('status', 'Password Admin berhasil diatur ulang.');
     }
 
     private function normalizedInput(Request $request): array

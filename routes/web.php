@@ -90,6 +90,9 @@ Route::middleware('auth.superadmin')->prefix('superadmin')->name('superadmin.')-
     Route::patch('/admins/{admin}/status', [SuperadminAdminController::class, 'toggleStatus'])
         ->whereNumber('admin')
         ->name('admins.status');
+    Route::post('/admins/{admin}/password', [SuperadminAdminController::class, 'resetPasswordDirectly'])
+        ->whereNumber('admin')
+        ->name('admins.password.update');
     Route::post('/admins/{admin}/password-reset', [SuperadminAdminController::class, 'sendPasswordResetLink'])
         ->whereNumber('admin')
         ->name('admins.password-reset');
